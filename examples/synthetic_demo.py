@@ -10,8 +10,8 @@ from sensorimotor.trial_by_trial import compare_conditions
 def main():
     targets = np.concatenate([np.zeros(10), np.ones(60), np.zeros(30)])
     configs = {
-        "Land": (0.93, 0.18, 42),
-        "Water": (0.88, 0.28, 43),
+        "Synthetic A": (0.93, 0.18, 42),
+        "Synthetic B": (0.88, 0.28, 43),
     }
     conditions = {}
 
@@ -53,7 +53,7 @@ def main():
     plt.plot(targets, linestyle="--", label="Target")
     plt.xlabel("Trial")
     plt.ylabel("Behavioral output")
-    plt.title("Synthetic sensorimotor adaptation")
+    plt.title("Synthetic target tracking: parameter-recovery example")
     plt.legend()
     plt.tight_layout()
     plt.savefig(output / "synthetic_adaptation.png", dpi=200)
