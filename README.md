@@ -6,7 +6,7 @@
 
 [![tests](https://github.com/itoitoakaaka/computational-sensorimotor-modeling/actions/workflows/tests.yml/badge.svg)](https://github.com/itoitoakaaka/computational-sensorimotor-modeling/actions/workflows/tests.yml)
 
-Interpretable, reproducible models for trial-by-trial human sensorimotor adaptation.
+Methodological prototype for interpretable modeling of trial-by-trial sensorimotor behavior.
 
 This repository is the computational companion to experimental work on how human behavior changes across environments. The public examples are synthetic. The code is structured so de-identified participant-level trial data can be analyzed without changing the modeling API.
 
@@ -57,7 +57,9 @@ source .venv/bin/activate
 pip install -e ".[dev]"
 ```
 
-## 30-second demo
+## Synthetic demonstration
+
+The default demonstration uses 100 simulated trials (target 0 for 10 trials, 1 for 60 trials, and 0 for 30 trials). Synthetic A and B use assumed parameter pairs (0.93, 0.18) and (0.88, 0.28). These values are not estimated from human data and do not represent land or water conditions. This is a target-tracking and parameter-recovery demonstration, not an experimentally validated perturbation-adaptation model. Fitting the generated observations is not a held-out prediction test.
 
 Run a synthetic participant-level analysis:
 
@@ -65,7 +67,7 @@ Run a synthetic participant-level analysis:
 sensorimotor-fit
 ```
 
-Generate a synthetic adaptation figure:
+Generate a synthetic target-tracking figure:
 
 ```bash
 python examples/synthetic_demo.py
@@ -83,9 +85,11 @@ Input CSV:
 
 ```text
 subject_id,condition,group,trial,target,observed
-S01,Land,Experienced,0,0.0,0.03
-S01,Land,Experienced,1,1.0,0.22
+EXAMPLE01,ConditionA,GroupA,0,0.0,0.03
+EXAMPLE01,ConditionA,GroupA,1,1.0,0.22
 ```
+
+The rows above are fictional schema examples, not participant data.
 
 Required columns:
 
@@ -134,7 +138,7 @@ The tests check parameter recovery, basic Bayesian recovery, Kalman denoising, p
 
 The public repository does not include participant data. Results shown by the examples are synthetic and are not presented as findings from a human experiment.
 
-The next research step is to apply the same tested pipeline to a de-identified, publishable behavioral dataset and add model comparison and uncertainty analyses.
+The next research step is to evaluate model suitability for a real trial sequence, including signed performance errors, experimental feedback, trial ordering, parameter identifiability, uncertainty, and held-out predictions. Absolute percentage errors alone do not identify the direction of trial-to-trial correction. No thesis-data analysis is reported here.
 
 ## Mathematical notes
 
