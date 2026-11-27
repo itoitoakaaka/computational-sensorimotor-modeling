@@ -15,8 +15,8 @@ def synthetic_frame():
     rows = []
     targets = np.concatenate([np.zeros(10), np.ones(60), np.zeros(30)])
     configs = {
-        "Land": (0.93, 0.18, 42),
-        "Water": (0.88, 0.28, 43),
+        "Synthetic A": (0.93, 0.18, 42),
+        "Synthetic B": (0.88, 0.28, 43),
     }
 
     for subject_id, (condition, (a, b, seed)) in enumerate(
@@ -37,7 +37,7 @@ def synthetic_frame():
         ):
             rows.append(
                 {
-                    "subject_id": f"S{subject_id:02d}",
+                    "subject_id": f"SYN{subject_id:02d}",
                     "condition": condition,
                     "trial": trial,
                     "target": target,
@@ -63,6 +63,8 @@ def main(argv=None):
     args = parser.parse_args(argv)
 
     frame = load_trial_csv(args.input) if args.input else synthetic_frame()
+    if not args.input:
+        print("Synthetic demonstration only; no measured human data.")
     result = fit_participants(frame)
 
     output = Path(args.output)
