@@ -104,7 +104,9 @@ Required columns:
 sensorimotor-fit --input my_trials.csv --output output/participant_parameters.csv
 ```
 
-The output contains participant-level retention, error sensitivity, state-space fit error, trial-by-trial correction gain, and R².
+The output contains participant-level retention, error sensitivity, state-space fit error, a descriptive trial-by-trial regression slope (reported as `gain`), and R².
+
+The slope regresses the next change in observed speed on the current signed error. Both quantities include the same current observation. Even with a fixed target and independent trial noise, the population slope is 1 without any learning. Treat it as descriptive, not as a learning rate or evidence of adaptation; compare with a suitable null that accounts for the trial sequence before interpreting a condition difference.
 
 ## Repository layout
 
